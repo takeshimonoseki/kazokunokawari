@@ -154,10 +154,11 @@
           <a href="sct.html" class="text-sm font-bold text-slate-600 hover:text-orange-500 transition">特定商取引法</a>
           <a href="partner.html" class="text-sm font-bold text-teal-600 hover:text-teal-500 transition">サポーター登録</a>
         </div>
+        <!-- 受付休止中：再開時は href="#request-form"・色 bg-orange-500・文字「依頼する」に戻す -->
         <a
-          href="#request-form"
-          class="hidden md:inline-flex bg-orange-500 text-white px-6 py-2.5 rounded-full text-sm font-bold hover:bg-orange-600 shadow-md hover:shadow-lg transition transform hover:-translate-y-0.5"
-          >依頼する</a
+          href="#line-contact"
+          class="hidden md:inline-flex bg-[#06C755] text-white px-6 py-2.5 rounded-full text-sm font-bold hover:bg-[#05b34c] shadow-md hover:shadow-lg transition transform hover:-translate-y-0.5"
+          >再開のお知らせ（LINE）</a
         >
         <div class="hidden min-[1600px]:flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-2 py-1 shadow-sm shrink-0 ml-3 whitespace-nowrap">
           <img src="assets/images/line-qr-kazoku.png?v=20261215" alt="家族の代わり 公式LINE QRコード" class="w-11 h-11 rounded-lg border border-slate-200 bg-white" />
@@ -216,14 +217,15 @@
               </svg>
               料金を確認する
             </a>
+            <!-- 受付休止中：再開時は href="#request-form"・文字「依頼・相談する」に戻す -->
             <a
-              href="#request-form"
+              href="#line-contact"
               class="bg-white text-orange-600 border-2 border-orange-500 font-bold text-xl px-10 py-5 rounded-full shadow-lg hover:bg-orange-50 transition transform hover:-translate-y-1 flex items-center justify-center gap-2"
             >
               <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
               </svg>
-              依頼・相談する
+              再開のお知らせを受け取る
             </a>
           </div>
           <div class="flex flex-col sm:flex-row justify-center gap-4 mt-4">
@@ -853,12 +855,6 @@
                     <span class="ml-3 font-bold text-slate-700">LINE</span>
                   </label>
                 </div>
-              </div>
-
-              <!-- TODO: 本番公開前にテスト入力ボタンを削除または非表示 -->
-              <div class="bg-white rounded-2xl p-5 border-2 border-dashed border-slate-300">
-                <button type="button" id="fill-test-request" class="bg-slate-700 text-white font-black px-5 py-3 rounded-full hover:bg-slate-800 transition">テスト入力（公開前確認用）</button>
-                <p class="text-xs font-bold text-red-600 mt-3">本番公開前に削除または非表示にします。</p>
               </div>
 
               <div class="pt-6 border-t-2 border-amber-200">

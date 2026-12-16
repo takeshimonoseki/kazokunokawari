@@ -5,6 +5,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const partnerForm = document.getElementById("form-partner");
   const formConfig = window.KAZOKU_FORM_CONFIG || {};
   const gasWebAppUrl = formConfig.gasWebAppUrl || "";
+  // 受付休止中は true。再開するときは false にするだけで、フォームが元どおり送れるようになる
+  const FORMS_PAUSED = true;
 
   const getSubmitElements = (formElement) => {
     const submitBtn = formElement.querySelector('button[type="submit"]');
@@ -101,6 +103,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const handleFormSubmit = async (event, formElement) => {
     event.preventDefault();
 
+    if (FORMS_PAUSED) {
+      showError("ただいま新規の受付を休止しているため、送信できません。再開はこのページとLINEでお知らせします。");
+      return;
+    }
+
     const { submitBtn, btnText, originalText } = getSubmitElements(formElement);
 
     if (!gasWebAppUrl) {
@@ -151,6 +158,31 @@ document.addEventListener("DOMContentLoaded", () => {
       setSubmitting(submitBtn, btnText, false, originalText);
     }
   };
+
+  // 受付休止中：フォームの上にお知らせを出し、送信ボタンを押せなくする
+  const showPausedNotice = (formElement) => {
+    if (!formElement) return;
+    const notice = document.createElement("div");
+    notice.setAttribute("role", "status");
+    notice.className = "bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 text-left";
+    notice.innerHTML =
+      '<p class="font-black text-lg text-amber-900 mb-2">ただいま新規の受付を休止しているため、このフォームは送信できません</p>' +
+      '<p class="text-sm font-bold text-amber-900 leading-relaxed mb-4">受付の再開は、このページとLINEでお知らせします。気になることがあれば、LINEで気軽に送ってください（ひとりで動いているので、できることは限られます）。</p>' +
+      '<a href="https://lin.ee/9wP0eOt" target="_blank" rel="noopener noreferrer" class="inline-block bg-[#06C755] text-white font-black px-5 py-3 rounded-xl hover:bg-[#05b34c] transition">LINEで再開のお知らせを受け取る</a>';
+    formElement.insertBefore(notice, formElement.firstChild);
+
+    const { submitBtn, btnText } = getSubmitElements(formElement);
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.classList.add("opacity-60", "cursor-not-allowed");
+      if (btnText) btnText.textContent = "受付休止中のため送信できません";
+    }
+  };
+
+  if (FORMS_PAUSED) {
+    showPausedNotice(requestForm);
+    showPausedNotice(partnerForm);
+  }
 
   if (requestForm) {
     requestForm.addEventListener("submit", (event) => {
