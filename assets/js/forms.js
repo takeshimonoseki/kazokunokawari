@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // 受付休止中は true。再開するときは false にするだけで、フォームが元どおり送れるようになる
   const FORMS_PAUSED = false;
   // 受付先（GAS）が直るまで、フォームの代わりにLINEでの相談を案内する（直ったら false に戻す）
-  const FORMS_LINE_ONLY = true;
+  const FORMS_LINE_ONLY = false;
 
   const getSubmitElements = (formElement) => {
     const submitBtn = formElement.querySelector('button[type="submit"]');
@@ -148,19 +148,24 @@ document.addEventListener("DOMContentLoaded", () => {
     setSubmitting(submitBtn, btnText, true, originalText);
 
     try {
-      await fetch(gasWebAppUrl, {
+      // 受付先の返事を読んで、本当に受け付けたときだけ「完了」にする
+      const response = await fetch(gasWebAppUrl, {
         method: "POST",
-        mode: "no-cors",
+        credentials: "omit",
         headers: {
           "Content-Type": "text/plain;charset=utf-8",
         },
         body: serializedPayload,
       });
+      const result = await response.json();
+      if (!result || result.ok !== true) {
+        throw new Error((result && result.message) || "受付できませんでした");
+      }
 
       window.location.href = `thanks.html?type=${payload.formType}`;
     } catch (error) {
       console.error("Form submit failed:", error);
-      showError("送信に失敗しました。通信環境をご確認の上、再度お試しください。");
+      showError("送信できませんでした。お手数ですが、ページ下の緑のボタンからLINEで同じ内容を送ってください。");
       submittingForms.delete(formElement);
       setSubmitting(submitBtn, btnText, false, originalText);
     }
