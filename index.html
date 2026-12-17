@@ -631,8 +631,7 @@
               </div>
               <div class="mt-5 bg-slate-50 rounded-xl border border-slate-200 p-4">
                 <p class="text-sm font-bold text-slate-700 mb-3">小荷物の運搬・荷物移動は、距離・荷物量・作業時間により料金が変わるため、別途お見積もりいたします。</p>
-                <a href="#request-form" class="inline-block bg-white text-orange-600 border-2 border-orange-500 font-black px-5 py-3 rounded-full hover:bg-orange-50 transition">運搬料金を相談する</a>
-                <!-- TODO: 軽貨物・運搬料金シミュレーターのURLが決まり次第リンクを設定 -->
+                <a href="https://takeshimonoseki.github.io/keikamotsutake/simulator/" target="_blank" rel="noopener" class="inline-block bg-white text-orange-600 border-2 border-orange-500 font-black px-5 py-3 rounded-full hover:bg-orange-50 transition">運搬料金の目安を見る（軽貨物TAKE）</a>
               </div>
             </div>
 
@@ -685,6 +684,14 @@
                 <label class="sim-choice-card">
                   <input type="checkbox" name="sim-option" value="粗大ごみリスト作成" data-price="2000" class="form-checkbox h-5 w-5 text-orange-600" />
                   <span class="ml-3"><span class="block font-black text-slate-800">粗大ごみリスト作成</span><span class="block text-orange-600 font-black">+2,000円〜</span></span>
+                </label>
+                <label class="sim-choice-card">
+                  <input type="checkbox" name="sim-option" value="指定場所までの搬出補助" data-price="3000" class="form-checkbox h-5 w-5 text-orange-600" />
+                  <span class="ml-3"><span class="block font-black text-slate-800">指定場所までの搬出補助</span><span class="block text-orange-600 font-black">+3,000円〜</span><span class="block text-xs text-slate-600 font-bold">片付け・仕分けのとき</span></span>
+                </label>
+                <label class="sim-choice-card">
+                  <input type="checkbox" name="sim-option" value="現地立会い 1時間" data-price="3000" class="form-checkbox h-5 w-5 text-orange-600" />
+                  <span class="ml-3"><span class="block font-black text-slate-800">現地立会い 1時間</span><span class="block text-orange-600 font-black">+3,000円〜</span><span class="block text-xs text-slate-600 font-bold">業者さんの作業・回収のとき</span></span>
                 </label>
                 <label class="sim-choice-card">
                   <input type="checkbox" name="sim-option" value="緊急対応" data-price="3300" class="form-checkbox h-5 w-5 text-orange-600" />
@@ -981,9 +988,7 @@
       </div>
     </footer>
 
-    <script src="assets/js/simulator.js?v=20260521-sticky-total-v1"></script>
-    <script src="assets/js/simulator-total-sticky.js?v=20260521-sticky-total-v1"></script>
-    <script src="assets/js/simulator-display-fix.js?v=20260521-sim-display-fix-v1"></script>
+    <script src="assets/js/simulator.js?v=20261217-sim-v2"></script>
     <script src="assets/js/local-situation.js"></script>
     <script src="assets/js/app.js"></script>
     <script src="assets/js/form-config.js"></script>

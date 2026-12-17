@@ -50,8 +50,8 @@
   position: fixed;
   left: 0.75rem;
   right: 0.75rem;
-  bottom: 0.75rem;
-  z-index: 40;
+  bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  z-index: 45;
   display: none;
   align-items: center;
   justify-content: space-between;
@@ -64,7 +64,7 @@
 }
 
 .sim-mobile-bar.is-visible {
-  display: none;
+  display: flex;
 }
 
 .sim-mobile-total {
@@ -122,23 +122,24 @@
 }
 
 
-@media (max-width: 767px) {
-  #sim-summary {
-    position: sticky;
-    top: 6.25rem;
-    z-index: 30;
-  }
-
-  #sim-summary .sim-total-large {
-    font-size: 2rem;
-    line-height: 1.05;
-  }
-}
-
-/* スマホでは上部の概算カードを隠し、下部固定バーだけを使う */
+/* スマホでは上部の概算カードを隠し、下部固定バーで合計を見ながら選べるようにする */
 @media (max-width: 767px) {
   #sim-summary {
     display: none !important;
+  }
+
+  /* 下部固定バーで最後の選択肢が隠れないように余白をとる */
+  #simulator {
+    padding-bottom: 7rem;
+  }
+
+  .sim-mobile-total {
+    font-size: 1.35rem;
+    line-height: 1.05;
+  }
+
+  .sim-mobile-bar a {
+    white-space: nowrap;
   }
 }
 
