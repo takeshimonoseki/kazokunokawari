@@ -1,0 +1,16 @@
+# GitHub Pages の設定
+# 作業用のファイル（設計メモ・GASのコード・ログなど）をホームページとして公開しないための一覧。
+# ファイル自体はリポジトリに残る（消していない）。ここから外せば、また公開される。
+exclude:
+  - docs
+  - gas
+  - logs
+  - tmp
+  - backups
+  - scripts
+  - _archive
+  - GEMINI.md
+  - README_SETUP.md
+  - "アイコン.PNG"
+  - "背景画像.jpg"
+  - assets/js/form-config.example.js
