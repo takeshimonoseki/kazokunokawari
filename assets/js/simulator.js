@@ -1,6 +1,7 @@
 // 料金シミュレーター（家族の代わり）
 // 料金の数字は index.html の data-price などから読みます。料金を変えるときは index.html と pricing.html の両方を直してください。
-// 概算はフォームへ自動反映せず、「この内容で相談する」を押したときだけ渡します（フォーム送信の中身は forms.js）。
+// 概算はフォームへ自動反映せず、「この内容で依頼する」を押したときだけ渡します（フォーム送信の中身は forms.js）。
+// メニュー（sim-menu）を選ぶと、そのメニューの内容と追加だけを表示します。表示の対象は data-menu（"all" はどのメニューでも表示）。
 
 (() => {
   const BASE_ACTUAL_COSTS = ["購入品そのものの代金", "高速道路代", "駐車場代", "特殊な消耗品", "自治体処理券", "家電リサイクル料金", "許可業者費用"];
@@ -25,6 +26,7 @@
     const section = document.getElementById("simulator");
     if (!section) return;
 
+    const menuRadios = Array.from(document.querySelectorAll('input[name="sim-menu"]'));
     const serviceRadios = Array.from(document.querySelectorAll('input[name="sim-service"]'));
     const optionCheckboxes = Array.from(document.querySelectorAll('input[name="sim-option"]'));
     const visitAreaSelect = document.getElementById("sim-visit-area");
@@ -32,6 +34,23 @@
     const mobileBar = document.querySelector(".sim-mobile-bar");
     const consultBtns = document.querySelectorAll("#sim-to-request-form, #sim-to-request-form-side, #sim-to-request-form-mobile");
     let latestEstimate = null;
+
+    // 選んだメニューに合う内容・追加だけを見せる。隠れた選択は外す
+    function applyMenu() {
+      const menu = menuRadios.find((radio) => radio.checked)?.value;
+      if (!menu) return;
+      section.querySelectorAll("[data-menu]").forEach((el) => {
+        const menus = (el.dataset.menu || "").split(" ");
+        const show = menus.includes("all") || menus.includes(menu);
+        const box = el.matches("input") ? el.closest("label") : el;
+        box?.classList.toggle("hidden", !show);
+        if (!show && el.matches("input")) el.checked = false;
+      });
+      if (!serviceRadios.some((radio) => radio.checked)) {
+        const first = serviceRadios.find((radio) => radio.dataset.menu?.split(" ").includes(menu));
+        if (first) first.checked = true;
+      }
+    }
 
     function calculate() {
       const service = serviceRadios.find((radio) => radio.checked);
@@ -69,6 +88,7 @@
       }
 
       latestEstimate = {
+        menu: menuRadios.find((radio) => radio.checked)?.value || "",
         individual: serviceIndividual || visitAreaIndividual,
         total,
         totalText,
@@ -135,6 +155,7 @@
       mobileBar.classList.toggle("is-visible", inView);
     }
 
+    menuRadios.forEach((radio) => radio.addEventListener("change", () => { applyMenu(); calculate(); }));
     serviceRadios.forEach((radio) => radio.addEventListener("change", calculate));
     optionCheckboxes.forEach((checkbox) => checkbox.addEventListener("change", calculate));
     visitAreaSelect?.addEventListener("change", calculate);
@@ -143,8 +164,9 @@
     window.addEventListener("scroll", updateMobileBar, { passive: true });
     window.addEventListener("resize", updateMobileBar);
     // ブラウザの「戻る」で選択が復元されたときも合計を合わせる
-    window.addEventListener("pageshow", calculate);
+    window.addEventListener("pageshow", () => { applyMenu(); calculate(); });
 
+    applyMenu();
     calculate();
     updateMobileBar();
   }
