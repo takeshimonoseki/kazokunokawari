@@ -80,6 +80,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const values = Object.fromEntries(formData.entries());
     values.preferredService = formData.getAll("preferredService").join(", ");
     values.options = formData.getAll("options").join(", ");
+    values.skills = [...formData.getAll("skills"), values.skillsOther || ""].filter(Boolean).join("、");
     return values;
   };
 
@@ -125,12 +126,12 @@ document.addEventListener("DOMContentLoaded", () => {
     お名前: values.name || "",
     電話番号: values.phone || "",
     メールアドレス: values.email || "",
-    希望連絡方法: values.preferredContactMethod || "メール",
+    希望連絡方法: values.lineId ? "LINE" : "電話",
     希望サービス: "パートナー登録",
     訪問エリア: values.area || "",
-    詳しい訪問場所: values.address || "",
-    希望内容: values.notes || "パートナー登録",
-    備考: values.remarks || "",
+    詳しい訪問場所: "",
+    希望内容: values.skills ? "できること：" + values.skills : "パートナー登録",
+    備考: values.lineId ? "LINE ID：" + values.lineId : "",
     流入元ページ: `${window.location.pathname}${window.location.search}`,
     sourcePage: `${window.location.pathname}${window.location.search}`,
     formType: "partner",
@@ -147,6 +148,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const handleFormSubmit = async (event, formElement) => {
     event.preventDefault();
+
+    if (formElement.id === "form-partner" && !formElement.querySelector('input[name="skills"]:checked') && !(formElement.querySelector('input[name="skillsOther"]')?.value || "").trim()) {
+      showError("「できること」を1つ以上選んでください。");
+      return;
+    }
 
     if (FORMS_PAUSED) {
       showError("ただいま新規の受付を休止しているため、送信できません。再開はこのページとLINEでお知らせします。");
