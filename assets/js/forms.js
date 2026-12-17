@@ -7,6 +7,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const gasWebAppUrl = formConfig.gasWebAppUrl || "";
   // 受付休止中は true。再開するときは false にするだけで、フォームが元どおり送れるようになる
   const FORMS_PAUSED = false;
+  // 受付先（GAS）が直るまで、フォームの代わりにLINEでの相談を案内する（直ったら false に戻す）
+  const FORMS_LINE_ONLY = true;
 
   const getSubmitElements = (formElement) => {
     const submitBtn = formElement.querySelector('button[type="submit"]');
@@ -108,6 +110,11 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
+    if (FORMS_LINE_ONLY) {
+      showError("いまはLINEでご相談を受け付けています。下の緑のボタンからLINEで送ってください。");
+      return;
+    }
+
     const { submitBtn, btnText, originalText } = getSubmitElements(formElement);
 
     if (!gasWebAppUrl) {
@@ -179,9 +186,75 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
+  // LINE受付中：フォームの入力欄を隠し、LINEで送る案内を出す
+  const LINE_URL = "https://lin.ee/9wP0eOt";
+  const buildSimSummary = () => {
+    const pick = (id) => {
+      const el = document.getElementById(id);
+      return el ? el.textContent.trim() : "";
+    };
+    const details = document.querySelectorAll("#form-sim-box [data-form-sim-detail]");
+    const used = Array.from(details).some((el) => !el.classList.contains("hidden"));
+    const lines = ["【家族の代わり】のご相談です"];
+    if (used) {
+      lines.push("メニュー：" + pick("form-sim-plan"));
+      lines.push("エリア：" + pick("form-sim-area"));
+      lines.push("場所：" + pick("form-sim-km"));
+      lines.push("追加：" + pick("form-sim-items"));
+      lines.push("概算：" + pick("form-sim-total"));
+    }
+    lines.push("希望日：");
+    lines.push("ご相談内容：");
+    return lines.join("\n");
+  };
+
+  const showLineOnly = (formElement, isPartner) => {
+    if (!formElement) return;
+    Array.from(formElement.children).forEach((child) => {
+      if (child.id !== "form-sim-box") child.classList.add("hidden");
+    });
+    const box = document.createElement("div");
+    box.setAttribute("role", "status");
+    box.className = "bg-white border-2 border-[#06C755] rounded-2xl p-5 text-left";
+    if (isPartner) {
+      box.innerHTML =
+        '<p class="font-black text-lg text-slate-800 mb-2">サポーター登録は、いまLINEで受け付けています</p>' +
+        '<p class="text-sm font-bold text-slate-700 leading-relaxed mb-4">LINEで友だち追加をして、「サポーター登録希望」と、お名前・お住まいの市町村・できることを送ってください。</p>' +
+        '<a href="' + LINE_URL + '" target="_blank" rel="noopener noreferrer" class="inline-block bg-[#06C755] text-white font-black px-5 py-3 rounded-xl hover:bg-[#05b34c] transition">LINEで登録の連絡をする</a>';
+    } else {
+      box.innerHTML =
+        '<p class="font-black text-lg text-slate-800 mb-2">ご依頼・ご相談は、いまLINEで受け付けています</p>' +
+        '<ol class="text-sm font-bold text-slate-700 leading-relaxed mb-4 list-decimal pl-5 space-y-1">' +
+        '<li>「内容をコピー」を押します（料金シミュレーターで選んだ内容が入ります）</li>' +
+        '<li>緑のボタンでLINEを開き、そのまま貼り付けて送ってください</li>' +
+        '</ol>' +
+        '<div class="flex flex-col sm:flex-row gap-3">' +
+        '<button type="button" data-line-copy class="bg-slate-800 text-white font-black px-5 py-3 rounded-xl hover:bg-slate-700 transition">内容をコピー</button>' +
+        '<a href="' + LINE_URL + '" target="_blank" rel="noopener noreferrer" class="text-center bg-[#06C755] text-white font-black px-5 py-3 rounded-xl hover:bg-[#05b34c] transition">LINEで相談する</a>' +
+        '</div>' +
+        '<p data-line-copy-msg class="hidden mt-3 text-sm font-bold text-teal-700">コピーしました。LINEに貼り付けて送ってください。</p>' +
+        '<p class="mt-3 text-xs font-bold text-slate-500">相談・お見積もりは無料です。内容を確認してから、LINEでお返事します。</p>';
+      const copyBtn = box.querySelector("[data-line-copy]");
+      const copyMsg = box.querySelector("[data-line-copy-msg]");
+      copyBtn.addEventListener("click", async () => {
+        const text = buildSimSummary();
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch (e) {
+          window.prompt("この文章をコピーしてLINEに貼り付けてください", text);
+        }
+        copyMsg.classList.remove("hidden");
+      });
+    }
+    formElement.appendChild(box);
+  };
+
   if (FORMS_PAUSED) {
     showPausedNotice(requestForm);
     showPausedNotice(partnerForm);
+  } else if (FORMS_LINE_ONLY) {
+    showLineOnly(requestForm, false);
+    showLineOnly(partnerForm, true);
   }
 
   if (requestForm) {
