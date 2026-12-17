@@ -127,8 +127,8 @@
   </head>
   <body class="bg-amber-50 text-slate-800 antialiased pt-24 sm:pt-28 sm:pt-28">
     <div class="top-phone-bar">
-  <span class="top-phone-text-long">現在、新規のご依頼の受付を休止しています。受付再開はこのページでお知らせします。営業・広告などのご提案電話は対応しておりません。</span>
-  <span class="top-phone-text-short">新規受付 休止中／営業電話不可</span>
+  <span class="top-phone-text-long">ご依頼・緊急相談専用。営業・広告・SEO・MEO・掲載・制作などのご提案電話は対応しておりません。</span>
+  <span class="top-phone-text-short">ご依頼専用／営業電話不可</span>
   <a href="tel:09078834125">090-7883-4125</a>
 </div>
 <header
@@ -154,11 +154,10 @@
           <a href="sct.html" class="text-sm font-bold text-slate-600 hover:text-orange-500 transition">特定商取引法</a>
           <a href="partner.html" class="text-sm font-bold text-teal-600 hover:text-teal-500 transition">サポーター登録</a>
         </div>
-        <!-- 受付休止中：再開時は href="#request-form"・色 bg-orange-500・文字「依頼する」に戻す -->
-        <a
-          href="#line-contact"
-          class="hidden md:inline-flex bg-[#06C755] text-white px-6 py-2.5 rounded-full text-sm font-bold hover:bg-[#05b34c] shadow-md hover:shadow-lg transition transform hover:-translate-y-0.5"
-          >再開のお知らせ（LINE）</a
+                <a
+          href="#request-form"
+          class="hidden md:inline-flex bg-orange-500 text-white px-6 py-2.5 rounded-full text-sm font-bold hover:bg-orange-600 shadow-md hover:shadow-lg transition transform hover:-translate-y-0.5"
+          >依頼する</a
         >
         <div class="hidden min-[1600px]:flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-2 py-1 shadow-sm shrink-0 ml-3 whitespace-nowrap">
           <img src="assets/images/line-qr-kazoku.png?v=20261215" alt="家族の代わり 公式LINE QRコード" class="w-11 h-11 rounded-lg border border-slate-200 bg-white" />
@@ -174,16 +173,7 @@
     </header>
 
     <main id="top">
-      <!-- 受付休止のお知らせ（最初の画面の真ん中） -->
-    <section class="pause-notice" aria-label="受付休止のお知らせ">
-      <div class="pause-notice__card">
-        <p class="pause-notice__label">お知らせ</p>
-        <h2 class="pause-notice__title">ただいま新規のご依頼の<br />受付を休止しています</h2>
-        <p class="pause-notice__text">受付の再開は、このページでお知らせします。<br />ご不便をおかけしますが、よろしくお願いいたします。</p>
-        <p class="pause-notice__sub">営業・広告などのご提案のお電話には対応しておりません。</p>
-        <a class="pause-notice__more" href="#hero">このままサイトを見る ↓</a>
-      </div>
-    </section>
+      
       <section
         id="hero" style="scroll-margin-top: 7rem"
         class="hero-visual relative py-20 lg:py-32 px-4 text-center max-w-5xl mx-auto overflow-hidden rounded-[2rem] mt-4"
@@ -217,15 +207,14 @@
               </svg>
               料金を確認する
             </a>
-            <!-- 受付休止中：再開時は href="#request-form"・文字「依頼・相談する」に戻す -->
-            <a
-              href="#line-contact"
+                        <a
+              href="#request-form"
               class="bg-white text-orange-600 border-2 border-orange-500 font-bold text-xl px-10 py-5 rounded-full shadow-lg hover:bg-orange-50 transition transform hover:-translate-y-1 flex items-center justify-center gap-2"
             >
               <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
               </svg>
-              再開のお知らせを受け取る
+              依頼・相談する
             </a>
           </div>
           <div class="flex flex-col sm:flex-row justify-center gap-4 mt-4">
@@ -825,45 +814,46 @@
               <input type="hidden" id="hidden-breakdownJSON" name="breakdownJSON" value="" />
               <input type="hidden" id="hidden-estimatedTotal" name="estimatedTotal" value="" />
 
+              <p class="text-sm font-bold text-slate-700 bg-white border border-amber-200 rounded-xl p-4">必要なのは、電話番号かメールアドレスのどちらか1つと、下の同意だけです。住所などの詳しいことは、こちらからご連絡したときに伺います。</p>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label class="block text-sm font-bold text-slate-700 mb-2">お名前 <span class="required-badge">必須</span></label>
-                  <input type="text" name="name" required class="w-full border-2 border-slate-200 rounded-xl shadow-sm p-4 bg-white focus:ring-0 focus:border-orange-500 font-bold" />
+                  <label class="block text-sm font-bold text-slate-700 mb-2">お名前（呼び名だけでも大丈夫です） <span class="text-xs text-slate-500 font-bold">任意</span></label>
+                  <input type="text" name="name" autocomplete="nickname" placeholder="例：山田" class="w-full border-2 border-slate-200 rounded-xl shadow-sm p-4 bg-white focus:ring-0 focus:border-orange-500 font-bold" />
                 </div>
                 <div>
-                  <label class="block text-sm font-bold text-slate-700 mb-2">電話番号 <span class="required-badge">必須</span></label>
-                  <input type="tel" name="phone" required class="w-full border-2 border-slate-200 rounded-xl shadow-sm p-4 bg-white focus:ring-0 focus:border-orange-500 font-bold" />
+                  <label class="block text-sm font-bold text-slate-700 mb-2">電話番号 <span class="required-badge">どちらか1つ必須</span></label>
+                  <input type="tel" name="phone" required data-contact-one inputmode="tel" autocomplete="tel" placeholder="例：09012345678" class="w-full border-2 border-slate-200 rounded-xl shadow-sm p-4 bg-white focus:ring-0 focus:border-orange-500 font-bold" />
                 </div>
                 <div>
-                  <label class="block text-sm font-bold text-slate-700 mb-2">メールアドレス <span class="required-badge">必須</span></label>
-                  <input type="email" name="email" required class="w-full border-2 border-slate-200 rounded-xl shadow-sm p-4 bg-white focus:ring-0 focus:border-orange-500 font-bold" />
+                  <label class="block text-sm font-bold text-slate-700 mb-2">メールアドレス <span class="required-badge">どちらか1つ必須</span></label>
+                  <input type="email" name="email" required data-contact-one autocomplete="email" placeholder="例：example@mail.com" class="w-full border-2 border-slate-200 rounded-xl shadow-sm p-4 bg-white focus:ring-0 focus:border-orange-500 font-bold" />
                 </div>
                 <div>
-                  <label class="block text-sm font-bold text-slate-700 mb-2">対象エリア（都道府県） <span class="required-badge">必須</span></label>
-                  <input type="text" name="areaPref" required placeholder="例：山口県" class="w-full border-2 border-slate-200 rounded-xl shadow-sm p-4 bg-white focus:ring-0 focus:border-orange-500 font-bold" />
+                  <label class="block text-sm font-bold text-slate-700 mb-2">対象エリア（都道府県） <span class="text-xs text-slate-500 font-bold">任意</span></label>
+                  <input type="text" name="areaPref" placeholder="例：山口県" class="w-full border-2 border-slate-200 rounded-xl shadow-sm p-4 bg-white focus:ring-0 focus:border-orange-500 font-bold" />
                 </div>
                 <div>
-                  <label class="block text-sm font-bold text-slate-700 mb-2">対象エリア（市区町村） <span class="required-badge">必須</span></label>
-                  <input type="text" name="areaCity" required placeholder="例：下関市" class="w-full border-2 border-slate-200 rounded-xl shadow-sm p-4 bg-white focus:ring-0 focus:border-orange-500 font-bold" />
+                  <label class="block text-sm font-bold text-slate-700 mb-2">対象エリア（市区町村） <span class="text-xs text-slate-500 font-bold">任意</span></label>
+                  <input type="text" name="areaCity" placeholder="例：下関市" class="w-full border-2 border-slate-200 rounded-xl shadow-sm p-4 bg-white focus:ring-0 focus:border-orange-500 font-bold" />
                 </div>
               </div>
 
               <div>
-                <label class="block text-sm font-bold text-slate-700 mb-2">訪問場所・作業場所 <span class="required-badge">必須</span></label>
-                <input type="text" name="specificAddress" required placeholder="例：下関市長府、下関市彦島、○○霊園、実家住所など" class="w-full border-2 border-slate-200 rounded-xl shadow-sm p-4 bg-white focus:ring-0 focus:border-orange-500 font-bold" />
+                <label class="block text-sm font-bold text-slate-700 mb-2">訪問場所・作業場所 <span class="text-xs text-slate-500 font-bold">任意</span></label>
+                <input type="text" name="specificAddress" placeholder="例：下関市長府、下関市彦島、○○霊園、実家住所など" class="w-full border-2 border-slate-200 rounded-xl shadow-sm p-4 bg-white focus:ring-0 focus:border-orange-500 font-bold" />
                 <p class="text-xs font-bold text-slate-500 mt-2">町名・施設名だけでも大丈夫です。正確な料金は内容確認後にお見積もりします。正式依頼時には詳細を確認する場合があります。</p>
               </div>
 
               <div>
-                <label class="block text-sm font-bold text-slate-700 mb-2">希望内容（500文字以内） <span class="required-badge">必須</span></label>
-                <textarea name="notes" rows="4" maxlength="500" required placeholder="特に確認してほしいポイントや、詳しい作業内容をご記入ください。" class="w-full border-2 border-slate-200 rounded-xl shadow-sm p-4 bg-white focus:ring-0 focus:border-orange-500 font-bold"></textarea>
+                <label class="block text-sm font-bold text-slate-700 mb-2">希望内容（500文字以内） <span class="text-xs text-slate-500 font-bold">任意</span></label>
+                <textarea name="notes" rows="4" maxlength="500" placeholder="特に確認してほしいポイントや、詳しい作業内容をご記入ください。" class="w-full border-2 border-slate-200 rounded-xl shadow-sm p-4 bg-white focus:ring-0 focus:border-orange-500 font-bold"></textarea>
               </div>
 
               <div class="pt-6 border-t-2 border-amber-200">
-                <h3 class="font-black text-xl text-slate-800 mb-4">希望連絡方法 <span class="required-badge">必須</span></h3>
+                <h3 class="font-black text-xl text-slate-800 mb-4">希望連絡方法 <span class="text-xs text-slate-500 font-bold">任意</span></h3>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <label class="flex items-center p-4 bg-white rounded-xl border border-slate-200 cursor-pointer hover:border-orange-300 transition">
-                    <input type="radio" name="preferredContactMethod" value="電話" required class="form-radio h-5 w-5 text-orange-600" />
+                    <input type="radio" name="preferredContactMethod" value="電話" class="form-radio h-5 w-5 text-orange-600" />
                     <span class="ml-3 font-bold text-slate-700">電話</span>
                   </label>
                   <label class="flex items-center p-4 bg-white rounded-xl border border-slate-200 cursor-pointer hover:border-orange-300 transition">
@@ -938,7 +928,7 @@
               ひとりで動いているので、できることは限られます。そのぶん、できること・できないことは正直にお返事します。
             </p>
             <a href="https://lin.ee/9wP0eOt" target="_blank" rel="noopener noreferrer" class="block sm:inline-block text-center bg-[#06C755] text-white font-black px-8 py-4 rounded-2xl hover:bg-[#05b34c] transition shadow-md">LINEで気軽に相談する</a>
-            <p class="text-xs text-slate-400 mt-4">※新規のご依頼は現在休止中です。再開はこのページでお知らせします。最初に「家族の代わりHPを見ました」と送ってもらえると助かります。</p>
+            <p class="text-xs text-slate-400 mt-4">※最初に「家族の代わりHPを見ました」と送ってもらえると助かります。</p>
           </div>
           <div class="bg-white rounded-[2rem] p-6 shadow-sm border border-slate-100 text-center">
             <p class="text-xs font-black text-slate-500 mb-3">LINEで気軽に相談</p>
@@ -986,6 +976,7 @@
     </footer>
 
     <script src="assets/js/simulator.js?v=20261217-menu4"></script>
+    <script src="assets/js/form-contact.js?v=20261217-v1"></script>
     <script src="assets/js/local-situation.js"></script>
     <script src="assets/js/app.js"></script>
     <script src="assets/js/form-config.js"></script>

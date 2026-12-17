@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const formConfig = window.KAZOKU_FORM_CONFIG || {};
   const gasWebAppUrl = formConfig.gasWebAppUrl || "";
   // 受付休止中は true。再開するときは false にするだけで、フォームが元どおり送れるようになる
-  const FORMS_PAUSED = true;
+  const FORMS_PAUSED = false;
 
   const getSubmitElements = (formElement) => {
     const submitBtn = formElement.querySelector('button[type="submit"]');
