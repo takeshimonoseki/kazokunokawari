@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // 受付休止中は true。再開するときは false にするだけで、フォームが元どおり送れるようになる
   const FORMS_PAUSED = false;
   // 受付先（GAS）が直るまで、フォームの代わりにLINEでの相談を案内する（直ったら false に戻す）
-  const FORMS_LINE_ONLY = true;
+  const FORMS_LINE_ONLY = false;
 
   const getSubmitElements = (formElement) => {
     const submitBtn = formElement.querySelector('button[type="submit"]');
@@ -30,6 +30,49 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const showError = (message) => {
     alert(message);
+  };
+
+  // 公式LINEのトークを、依頼内容が入った状態で開く（お客さんは送信を押すだけ）
+  const LINE_BASIC_ID = "@170jythn";
+  const LINE_FRIEND_URL = "https://lin.ee/9wP0eOt";
+  const buildLineMessageUrl = (text) => {
+    const trimmed = text.length > 900 ? text.slice(0, 900) + "…" : text;
+    return "https://line.me/R/oaMessage/" + encodeURIComponent(LINE_BASIC_ID) + "/?" + encodeURIComponent(trimmed);
+  };
+  const buildLineTextFromPayload = (payload) => {
+    const rows = [
+      payload.formType === "partner" ? "【家族の代わり】サポーター登録希望です" : "【家族の代わり】ご相談です",
+      ["お名前", payload["お名前"]],
+      ["電話", payload["電話番号"]],
+      ["メール", payload["メールアドレス"]],
+      ["希望サービス", payload["希望サービス"]],
+      ["エリア", payload["訪問エリア"]],
+      ["場所", payload["詳しい訪問場所"]],
+      ["概算", payload["シミュレーター概算"]],
+      ["追加", payload["オプション"]],
+      ["内容", payload["希望内容"]],
+      ["備考", payload["備考"]],
+    ];
+    return rows
+      .map((r) => (Array.isArray(r) ? (r[1] ? r[0] + "：" + r[1] : "") : r))
+      .filter(Boolean)
+      .join("\n");
+  };
+  const showLineFallback = (formElement, payload) => {
+    const old = formElement.querySelector("[data-line-fallback]");
+    if (old) old.remove();
+    const box = document.createElement("div");
+    box.setAttribute("data-line-fallback", "");
+    box.setAttribute("role", "alert");
+    box.className = "bg-white border-2 border-[#06C755] rounded-2xl p-5 text-left";
+    box.innerHTML =
+      '<p class="font-black text-lg text-slate-800 mb-2">送信できませんでした。LINEで送れます</p>' +
+      '<p class="text-sm font-bold text-slate-700 leading-relaxed mb-4">下のボタンを押すと、入力した内容が入った状態でLINEが開きます。そのまま送信を押してください。</p>' +
+      '<a data-line-send target="_blank" rel="noopener noreferrer" class="inline-block bg-[#06C755] text-white font-black px-5 py-3 rounded-xl hover:bg-[#05b34c] transition">LINEで送る</a>' +
+      '<p class="mt-3 text-xs font-bold text-slate-500">パソコンで開いた場合は、表示されるQRコードをスマホで読み取ってください。うまく開かないときは <a class="underline" target="_blank" rel="noopener noreferrer" href="' + LINE_FRIEND_URL + '">こちらから友だち追加</a> して送ってください。</p>';
+    box.querySelector("[data-line-send]").href = buildLineMessageUrl(buildLineTextFromPayload(payload));
+    formElement.appendChild(box);
+    box.scrollIntoView({ behavior: "smooth", block: "center" });
   };
 
   const getFormValues = (formElement) => {
@@ -148,19 +191,24 @@ document.addEventListener("DOMContentLoaded", () => {
     setSubmitting(submitBtn, btnText, true, originalText);
 
     try {
-      await fetch(gasWebAppUrl, {
+      // 受付先の返事を読んで、本当に受け付けたときだけ「完了」にする
+      const response = await fetch(gasWebAppUrl, {
         method: "POST",
-        mode: "no-cors",
+        credentials: "omit",
         headers: {
           "Content-Type": "text/plain;charset=utf-8",
         },
         body: serializedPayload,
       });
+      const result = await response.json();
+      if (!result || result.ok !== true) {
+        throw new Error((result && result.message) || "受付できませんでした");
+      }
 
       window.location.href = `thanks.html?type=${payload.formType}`;
     } catch (error) {
       console.error("Form submit failed:", error);
-      showError("送信に失敗しました。通信環境をご確認の上、再度お試しください。");
+      showLineFallback(formElement, payload);
       submittingForms.delete(formElement);
       setSubmitting(submitBtn, btnText, false, originalText);
     }
