@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const formConfig = window.KAZOKU_FORM_CONFIG || {};
   const gasWebAppUrl = formConfig.gasWebAppUrl || "";
   // 受付休止中は true。再開するときは false にするだけで、フォームが元どおり送れるようになる
-  const FORMS_PAUSED = false;
+  const FORMS_PAUSED = true;
   // 受付先（GAS）が直るまで、フォームの代わりにLINEでの相談を案内する（直ったら false に戻す）
   const FORMS_LINE_ONLY = false;
 
