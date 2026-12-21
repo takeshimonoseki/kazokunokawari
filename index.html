@@ -148,10 +148,11 @@
           <a href="sct.html" class="text-sm font-bold text-slate-600 hover:text-orange-500 transition">特定商取引法</a>
           <a href="partner.html" class="text-sm font-bold text-teal-600 hover:text-teal-500 transition">サポーター登録</a>
         </div>
-                <a
-          href="#request-form"
-          class="hidden md:inline-flex bg-orange-500 text-white px-6 py-2.5 rounded-full text-sm font-bold hover:bg-orange-600 shadow-md hover:shadow-lg transition transform hover:-translate-y-0.5"
-          >依頼する</a
+        <!-- 受付休止中：再開時は href="#request-form"・色 bg-orange-500 hover:bg-orange-600・文字「依頼する」に戻す -->
+        <a
+          href="#line-contact"
+          class="hidden md:inline-flex bg-[#06C755] text-white px-6 py-2.5 rounded-full text-sm font-bold hover:bg-[#05b34c] shadow-md hover:shadow-lg transition transform hover:-translate-y-0.5"
+          >再開のお知らせ（LINE）</a
         >
         <div class="hidden min-[1600px]:flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-2 py-1 shadow-sm shrink-0 ml-3 whitespace-nowrap">
           <img src="assets/images/line-qr-kazoku.png?v=20261215" alt="家族の代わり 公式LINE QRコード" class="w-11 h-11 rounded-lg border border-slate-200 bg-white" />
@@ -167,7 +168,16 @@
     </header>
 
     <main id="top">
-      
+      <!-- 受付休止のお知らせ（最初の画面の真ん中）。再開時はこの section ごと消す -->
+    <section class="pause-notice" style="--pause-offset: 80px" aria-label="受付休止のお知らせ">
+      <div class="pause-notice__card">
+        <p class="pause-notice__label">お知らせ</p>
+        <h2 class="pause-notice__title">ただいま新規のご依頼の<br />受付を休止しています</h2>
+        <p class="pause-notice__text">受付の再開は、このページでお知らせします。<br />ご不便をおかけしますが、よろしくお願いいたします。</p>
+        <p class="pause-notice__sub">再開のお知らせはLINEでも受け取れます。<a href="https://lin.ee/9wP0eOt" target="_blank" rel="noopener noreferrer" style="color:#06C755">LINEの友だち追加はこちら</a></p>
+        <a class="pause-notice__more" href="#hero">このままサイトを見る ↓</a>
+      </div>
+    </section>
       <section
         id="hero" style="scroll-margin-top: 7rem"
         class="hero-visual relative py-20 lg:py-32 px-4 text-center max-w-5xl mx-auto overflow-hidden rounded-[2rem] mt-4"
@@ -201,14 +211,15 @@
               </svg>
               料金を確認する
             </a>
-                        <a
-              href="#request-form"
+            <!-- 受付休止中：再開時は href="#request-form"・文字「依頼・相談する」に戻す -->
+            <a
+              href="#line-contact"
               class="bg-white text-orange-600 border-2 border-orange-500 font-bold text-xl px-10 py-5 rounded-full shadow-lg hover:bg-orange-50 transition transform hover:-translate-y-1 flex items-center justify-center gap-2"
             >
               <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
               </svg>
-              依頼・相談する
+              再開のお知らせを受け取る
             </a>
           </div>
           <div class="flex flex-col sm:flex-row justify-center gap-4 mt-4">
@@ -278,11 +289,11 @@
             <div class="space-y-4">
               <div class="flex justify-between items-baseline border-b border-slate-100 pb-2">
                 <span class="font-bold text-slate-800">1. お墓参り</span>
-                <span class="font-black text-orange-600 text-lg">5,500円〜</span>
+                <span class="font-black text-orange-600 text-lg">5,000円〜</span>
               </div>
               <div class="flex justify-between items-baseline border-b border-slate-100 pb-2">
                 <span class="font-bold text-slate-800">2. 実家・空き家の見回り</span>
-                <span class="font-black text-orange-600 text-lg">3,300円〜 / 30分</span>
+                <span class="font-black text-orange-600 text-lg">3,000円〜 / 30分</span>
               </div>
               <div class="flex justify-between items-baseline border-b border-slate-100 pb-2">
                 <span class="font-bold text-slate-800">3. 片付け・運び出し</span>
@@ -290,7 +301,7 @@
               </div>
               <div class="flex justify-between items-baseline border-b border-slate-100 pb-2">
                 <span class="font-bold text-slate-800">4. 買い物・ちょっとした用事</span>
-                <span class="font-black text-orange-600 text-lg">3,300円〜 / 1時間</span>
+                <span class="font-black text-orange-600 text-lg">3,000円〜 / 1時間</span>
               </div>
               <div class="flex justify-between items-baseline pb-2">
                 <span class="font-bold text-slate-800">急ぎの対応（どのメニューにも）</span>
@@ -332,10 +343,10 @@
               <h3 class="text-xl font-bold mb-3 text-slate-800">1. お墓参り</h3>
               <p class="text-slate-600 text-sm leading-relaxed mb-3">下関のお墓に代わりにお参りし、作業前後の写真をご報告します。</p>
               <ul class="text-slate-700 text-sm font-bold leading-relaxed list-disc pl-5 space-y-1">
-                <li>お墓参り代行（お参り・写真報告）5,500円〜</li>
-                <li>お墓参り＋清掃 8,800円〜</li>
-                <li>お墓参り＋清掃＋墓石洗浄 16,500円〜</li>
-                <li>追加：供花・お線香セット 4,400円〜</li>
+                <li>お墓参り代行（お参り・写真報告）5,000円〜</li>
+                <li>お墓参り＋清掃 7,700円〜</li>
+                <li>お墓参り＋清掃＋墓石洗浄 15,000円〜</li>
+                <li>追加：供花・お線香セット 2,200円〜</li>
               </ul>
             </div>
             <div class="bg-amber-50 rounded-3xl p-6 border-2 border-amber-100 hover:border-orange-300 transition group">
@@ -347,8 +358,8 @@
               <h3 class="text-xl font-bold mb-3 text-slate-800">2. 実家・空き家の見回り</h3>
               <p class="text-slate-600 text-sm leading-relaxed mb-3">ご実家や空き家を見に行き、写真付きでご家族にご報告します。</p>
               <ul class="text-slate-700 text-sm font-bold leading-relaxed list-disc pl-5 space-y-1">
-                <li>実家・親御さんの様子確認（話し相手・安否確認にも）30分 3,300円〜</li>
-                <li>空き家の簡易確認（外観・郵便物・玄関まわり・雑草や破損）30分 3,300円〜</li>
+                <li>実家・親御さんの様子確認（話し相手・安否確認にも）30分 3,000円〜</li>
+                <li>空き家の簡易確認（外観・郵便物・玄関まわり・雑草や破損）30分 3,000円〜</li>
                 <li>建物の中に入るのは、所有者などの許可がある場合だけです</li>
               </ul>
             </div>
@@ -377,9 +388,9 @@
               <h3 class="text-xl font-bold mb-3 text-slate-800">4. 買い物・ちょっとした用事</h3>
               <p class="text-slate-600 text-sm leading-relaxed mb-3">下関での日々のちょっとした用事を、無理のない範囲で代わりに行います。</p>
               <ul class="text-slate-700 text-sm font-bold leading-relaxed list-disc pl-5 space-y-1">
-                <li>買い物・届け物の代行 1時間 3,300円〜</li>
-                <li>家具の組み立て・簡単な軽作業 1時間 3,300円〜</li>
-                <li>生活まわりの代行（病院・役所への付き添いなど）1時間 3,300円〜</li>
+                <li>買い物・届け物の代行 1時間 3,000円〜</li>
+                <li>家具の組み立て・簡単な軽作業 1時間 3,000円〜</li>
+                <li>生活まわりの代行（病院・役所への付き添いなど）1時間 3,000円〜</li>
                 <li>小さい荷物の運搬 別途見積もり</li>
               </ul>
             </div>
@@ -481,7 +492,7 @@
           <div class="bg-white rounded-3xl shadow-xl p-6 md:p-10 border-4 border-orange-100">
             <div id="sim-summary" class="mb-8 rounded-2xl bg-orange-100 border-2 border-orange-200 p-5">
               <p class="text-sm font-black text-slate-600 mb-1">現在の概算</p>
-              <p class="sim-total-large"><span data-sim-total-text>5,500円〜</span></p>
+              <p class="sim-total-large"><span data-sim-total-text>5,000円〜</span></p>
               <p class="text-sm font-bold text-slate-700 mt-2">選択中：<span data-sim-selected-summary>お墓参り代行 / 下関市内・近隣エリア</span></p>
               <p class="text-xs font-bold text-slate-600 mt-2">正式料金は内容確認後に確定します。</p>
             </div>
@@ -526,42 +537,42 @@
               <h3 class="font-black text-xl text-slate-800 mb-4">2. 内容を選んでください</h3>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <label class="sim-choice-card">
-                  <input type="radio" name="sim-service" value="お墓参り代行" data-price="5500" data-menu="お墓参り" class="form-radio h-5 w-5 text-orange-600" checked />
+                  <input type="radio" name="sim-service" value="お墓参り代行" data-price="5000" data-menu="お墓参り" class="form-radio h-5 w-5 text-orange-600" checked />
                   <span class="ml-3">
                     <span class="block font-black text-slate-800">お墓参り代行</span>
-                    <span class="block text-orange-600 font-black">5,500円〜</span>
+                    <span class="block text-orange-600 font-black">5,000円〜</span>
                     <span class="block text-xs text-slate-600 font-bold">お参り・写真報告</span>
                   </span>
                 </label>
                 <label class="sim-choice-card">
-                  <input type="radio" name="sim-service" value="お墓参り＋清掃" data-price="8800" data-menu="お墓参り" class="form-radio h-5 w-5 text-orange-600" />
+                  <input type="radio" name="sim-service" value="お墓参り＋清掃" data-price="7700" data-menu="お墓参り" class="form-radio h-5 w-5 text-orange-600" />
                   <span class="ml-3">
                     <span class="block font-black text-slate-800">お墓参り＋清掃</span>
-                    <span class="block text-orange-600 font-black">8,800円〜</span>
+                    <span class="block text-orange-600 font-black">7,700円〜</span>
                     <span class="block text-xs text-slate-600 font-bold">お参り・清掃・写真報告</span>
                   </span>
                 </label>
                 <label class="sim-choice-card">
-                  <input type="radio" name="sim-service" value="お墓参り＋清掃＋墓石洗浄" data-price="16500" data-menu="お墓参り" class="form-radio h-5 w-5 text-orange-600" />
+                  <input type="radio" name="sim-service" value="お墓参り＋清掃＋墓石洗浄" data-price="15000" data-menu="お墓参り" class="form-radio h-5 w-5 text-orange-600" />
                   <span class="ml-3">
                     <span class="block font-black text-slate-800">お墓参り＋清掃＋墓石洗浄</span>
-                    <span class="block text-orange-600 font-black">16,500円〜</span>
+                    <span class="block text-orange-600 font-black">15,000円〜</span>
                     <span class="block text-xs text-slate-600 font-bold">墓石の状態により対応範囲を確認</span>
                   </span>
                 </label>
                 <label class="sim-choice-card">
-                  <input type="radio" name="sim-service" value="実家・親御さんの様子確認 30分" data-price="3300" data-menu="実家・空き家の見回り" class="form-radio h-5 w-5 text-orange-600" />
+                  <input type="radio" name="sim-service" value="実家・親御さんの様子確認 30分" data-price="3000" data-menu="実家・空き家の見回り" class="form-radio h-5 w-5 text-orange-600" />
                   <span class="ml-3">
                     <span class="block font-black text-slate-800">実家・親御さんの様子確認 30分</span>
-                    <span class="block text-orange-600 font-black">3,300円〜</span>
+                    <span class="block text-orange-600 font-black">3,000円〜</span>
                     <span class="block text-xs text-slate-600 font-bold">訪問・写真報告（話し相手・安否確認にも）</span>
                   </span>
                 </label>
                 <label class="sim-choice-card">
-                  <input type="radio" name="sim-service" value="空き家の簡易確認 30分" data-price="3300" data-menu="実家・空き家の見回り" class="form-radio h-5 w-5 text-orange-600" />
+                  <input type="radio" name="sim-service" value="空き家の簡易確認 30分" data-price="3000" data-menu="実家・空き家の見回り" class="form-radio h-5 w-5 text-orange-600" />
                   <span class="ml-3">
                     <span class="block font-black text-slate-800">空き家の簡易確認 30分</span>
-                    <span class="block text-orange-600 font-black">3,300円〜</span>
+                    <span class="block text-orange-600 font-black">3,000円〜</span>
                     <span class="block text-xs text-slate-600 font-bold">外観・郵便物・玄関まわり・写真報告</span>
                   </span>
                 </label>
@@ -582,26 +593,26 @@
                   </span>
                 </label>
                 <label class="sim-choice-card">
-                  <input type="radio" name="sim-service" value="買い物・届け物代行 1時間" data-price="3300" data-menu="買い物・ちょっとした用事" class="form-radio h-5 w-5 text-orange-600" />
+                  <input type="radio" name="sim-service" value="買い物・届け物代行 1時間" data-price="3000" data-menu="買い物・ちょっとした用事" class="form-radio h-5 w-5 text-orange-600" />
                   <span class="ml-3">
                     <span class="block font-black text-slate-800">買い物・届け物の代行 1時間</span>
-                    <span class="block text-orange-600 font-black">3,300円〜</span>
+                    <span class="block text-orange-600 font-black">3,000円〜</span>
                     <span class="block text-xs text-slate-600 font-bold">購入予定額は事前にお預かり</span>
                   </span>
                 </label>
                 <label class="sim-choice-card">
-                  <input type="radio" name="sim-service" value="家具組立・簡単な軽作業 1時間" data-price="3300" data-menu="買い物・ちょっとした用事" class="form-radio h-5 w-5 text-orange-600" />
+                  <input type="radio" name="sim-service" value="家具組立・簡単な軽作業 1時間" data-price="3000" data-menu="買い物・ちょっとした用事" class="form-radio h-5 w-5 text-orange-600" />
                   <span class="ml-3">
                     <span class="block font-black text-slate-800">家具の組み立て・簡単な軽作業 1時間</span>
-                    <span class="block text-orange-600 font-black">3,300円〜</span>
+                    <span class="block text-orange-600 font-black">3,000円〜</span>
                     <span class="block text-xs text-slate-600 font-bold">高所・危険な作業は対象外</span>
                   </span>
                 </label>
                 <label class="sim-choice-card">
-                  <input type="radio" name="sim-service" value="生活まわりの簡単な代行 1時間" data-price="3300" data-menu="買い物・ちょっとした用事" class="form-radio h-5 w-5 text-orange-600" />
+                  <input type="radio" name="sim-service" value="生活まわりの簡単な代行 1時間" data-price="3000" data-menu="買い物・ちょっとした用事" class="form-radio h-5 w-5 text-orange-600" />
                   <span class="ml-3">
                     <span class="block font-black text-slate-800">生活まわりの代行 1時間</span>
-                    <span class="block text-orange-600 font-black">3,300円〜</span>
+                    <span class="block text-orange-600 font-black">3,000円〜</span>
                     <span class="block text-xs text-slate-600 font-bold">病院・役所への付き添いなど</span>
                   </span>
                 </label>
@@ -655,8 +666,8 @@
               <h3 class="font-black text-xl text-slate-800 mb-4">4. 追加（必要なときだけ）</h3>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <label class="sim-choice-card">
-                  <input type="checkbox" name="sim-option" value="供花・お線香セット" data-price="4400" data-menu="お墓参り" class="form-checkbox h-5 w-5 text-orange-600" />
-                  <span class="ml-3"><span class="block font-black text-slate-800">供花・お線香セット</span><span class="block text-orange-600 font-black">+4,400円〜</span></span>
+                  <input type="checkbox" name="sim-option" value="供花・お線香セット" data-price="2200" data-menu="お墓参り" class="form-checkbox h-5 w-5 text-orange-600" />
+                  <span class="ml-3"><span class="block font-black text-slate-800">供花・お線香セット</span><span class="block text-orange-600 font-black">+2,200円〜</span></span>
                 </label>
                 <label class="sim-choice-card">
                   <input type="checkbox" name="sim-option" value="ビデオ通話確認" data-price="1000" data-menu="片付け・運び出し" class="form-checkbox h-5 w-5 text-orange-600" />
@@ -675,12 +686,12 @@
                   <span class="ml-3"><span class="block font-black text-slate-800">購入品の手配・精算手数料</span><span class="block text-orange-600 font-black">+1,100円〜</span><span class="block text-xs text-slate-600 font-bold">購入予定額は事前にお預かりします</span></span>
                 </label>
                 <label class="sim-choice-card">
-                  <input type="checkbox" name="sim-option" value="追加作業30分" data-price="1650" data-menu="all" class="form-checkbox h-5 w-5 text-orange-600" />
-                  <span class="ml-3"><span class="block font-black text-slate-800">作業を30分延長</span><span class="block text-orange-600 font-black">+1,650円</span></span>
+                  <input type="checkbox" name="sim-option" value="追加作業30分" data-price="1500" data-menu="all" class="form-checkbox h-5 w-5 text-orange-600" />
+                  <span class="ml-3"><span class="block font-black text-slate-800">作業を30分延長</span><span class="block text-orange-600 font-black">+1,500円</span></span>
                 </label>
                 <label class="sim-choice-card">
-                  <input type="checkbox" name="sim-option" value="追加作業1時間" data-price="3300" data-menu="all" class="form-checkbox h-5 w-5 text-orange-600" />
-                  <span class="ml-3"><span class="block font-black text-slate-800">作業を1時間延長</span><span class="block text-orange-600 font-black">+3,300円</span></span>
+                  <input type="checkbox" name="sim-option" value="追加作業1時間" data-price="3000" data-menu="all" class="form-checkbox h-5 w-5 text-orange-600" />
+                  <span class="ml-3"><span class="block font-black text-slate-800">作業を1時間延長</span><span class="block text-orange-600 font-black">+3,000円</span></span>
                 </label>
                 <label class="sim-choice-card">
                   <input type="checkbox" name="sim-option" value="緊急対応" data-price="3300" data-menu="all" class="form-checkbox h-5 w-5 text-orange-600" />
@@ -720,12 +731,12 @@
 
               <aside id="sim-result-card" class="sim-result-card">
                 <p class="text-sm font-black text-slate-600 mb-1">概算合計</p>
-                <p class="sim-total-large"><span data-sim-total-text>5,500円〜</span></p>
+                <p class="sim-total-large"><span data-sim-total-text>5,000円〜</span></p>
                 <p class="text-sm font-black text-slate-700 mb-2" data-sim-visit-adjustment>訪問場所調整：確認後にご案内</p>
                 <p class="text-xs font-bold text-red-600 mb-5">正式料金は内容確認後に確定します。</p>
                 <div class="space-y-3 text-sm font-bold text-slate-700">
                   <div class="flex justify-between gap-4"><span>選択中のサービス</span><span class="text-right" data-sim-service-name>お墓参り代行</span></div>
-                  <div class="flex justify-between gap-4"><span>サービス料金</span><span data-sim-service-price>5,500円〜</span></div>
+                  <div class="flex justify-between gap-4"><span>サービス料金</span><span data-sim-service-price>5,000円〜</span></div>
                   <div class="flex justify-between gap-4"><span>オプション料金</span><span data-sim-option-price>0円</span></div>
                   <div class="flex justify-between gap-4"><span>訪問エリア</span><span class="text-right" data-sim-visit-area>下関市内・近隣エリア</span></div>
                   <div class="flex justify-between gap-4"><span>詳しい訪問場所</span><span class="text-right" data-sim-visit-place>未入力（任意）</span></div>
@@ -747,7 +758,7 @@
         <div class="sim-mobile-bar" aria-label="概算金額">
           <div>
             <p class="text-xs font-black text-slate-600">概算</p>
-            <p class="sim-mobile-total"><span data-sim-total-text>5,500円〜</span></p>
+            <p class="sim-mobile-total"><span data-sim-total-text>5,000円〜</span></p>
             <p class="text-xs font-bold text-slate-600" data-sim-mobile-visit-adjustment>訪問場所調整：確認後にご案内</p>
           </div>
           <a href="#sim-result-card" class="text-sm font-black text-slate-700 underline">詳細</a>
@@ -913,7 +924,7 @@
               ひとりで動いているので、できることは限られます。そのぶん、できること・できないことは正直にお返事します。
             </p>
             <a href="https://lin.ee/9wP0eOt" target="_blank" rel="noopener noreferrer" class="block sm:inline-block text-center bg-[#06C755] text-white font-black px-8 py-4 rounded-2xl hover:bg-[#05b34c] transition shadow-md">LINEで気軽に相談する</a>
-            <p class="text-xs text-slate-400 mt-4">※最初に「家族の代わりHPを見ました」と送ってもらえると助かります。</p>
+            <p class="text-xs text-slate-400 mt-4">※新規のご依頼は現在休止中です。再開はこのページでお知らせします。最初に「家族の代わりHPを見ました」と送ってもらえると助かります。</p>
           </div>
           <div class="bg-white rounded-[2rem] p-6 shadow-sm border border-slate-100 text-center">
             <p class="text-xs font-black text-slate-500 mb-3">LINEで気軽に相談</p>
